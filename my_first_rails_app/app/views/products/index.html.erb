@@ -1,0 +1,10 @@
+<h1>Products#index</h1>
+<p>Find me in app/views/products/index.html.erb</p>
+<%= link_to "New product", new_product_path if authenticated?%>
+<% @products.each do |product| %>
+    <a href="/products/<%= product.id %>">
+  <p><%= product.name %></p>
+  </a>
+  <p><%= product.price %></p>
+  <%= link_to 'Show', product_path(product) %>
+<% end %>
